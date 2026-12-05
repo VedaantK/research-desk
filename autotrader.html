@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A test program · Atlas</title>
+<meta name="description" content="A literature review of what still works for small systematic traders, and the next tests, fixed in advance.">
+<meta property="og:title" content="A test program · Atlas">
+<meta property="og:description" content="A literature review of what still works for small systematic traders, and the next tests, fixed in advance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1720'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' stroke='%2334d399' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=e9d3e89eff">
+<link rel="stylesheet" href="research.css?v=1adaa0968d">
+<script src="theme.js?v=d756ea93c9"></script>
+</head>
+<body>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22l6-7 5 4 9-11"/></svg>Atlas</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Compass</a>
+      <a href="beacon.html">Beacon</a>
+      <a href="lookout.html">Lookout</a>
+      <a href="newsdesk.html">Newsdesk</a>
+      <a href="tide.html">Tide</a>
+      <a href="theta.html">Theta</a>
+      <a href="trials.html">Trials</a>
+      <a href="notes.html">Research notes</a>
+      <a href="updates.html">Updates</a>
+    </nav>
+    <button id="theme" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+<main class="wrap research-page">
+<p class="eyebrow">RESEARCH NOTE 003 · NOVEMBER 28, 2026</p><h1>What could still work: a test program</h1><p class="lede">After 61 hypotheses and about 25,600 configurations, only one rule is still standing. This note reviews the published evidence across stocks, futures, currencies, metals and commodities, explains why most of what was tested here was never likely to work at small scale, and fixes the next tests in advance.</p>
+<div class="decision"><strong>Update, same day: special situations become the main project</strong><p>A review of this program asked a sharper question: who is forced to trade here, for reasons unrelated to value, and why can't large capital take the other side? For the next three months the focus is small, filing-heavy event situations: odd-lot tender offers, small spinoffs, small merger-arbitrage deals, post-reorganization stocks and rights offerings. A scanner reads SEC filings for candidates, each thesis is written by hand and then attacked by an AI reviewer, and every position is logged with its catalyst and kill condition. The intraday index-momentum test (A2) and the execution fix (A1) continue. The futures book (B1) and the turn-of-month overlay (C2) are deferred, not failed. New rule: no idea is built without a written answer to why its edge exists and why it hasn't been arbitraged away.</p></div>
+<div class="decision"><strong>Stop mining stock-picking; test flows and premia that can be measured</strong><p>Published stock-ranking signals earn about 4–10 basis points a month after costs and decay (Chen &amp; Velikov 2023), which matches this site's record. What survives in the literature is slow risk premia (trend and carry across futures markets) and mechanical flows (dealer and leveraged-ETF hedging into the close). The next tests are an intraday index-momentum study, a small-contract trend-and-carry futures book judged as a diversifier, and one turn-of-month overlay.</p></div>
+<section class="section"><h2>Why a short holdout can't settle a slow strategy</h2><div class="grid-2"><div class="panel pad"><h3>The arithmetic</h3><ul><li>The t-statistic grows roughly as Sharpe × √years.</li><li>A strategy with a true Sharpe of 0.5 needs about 36 years to reach t = 3, and 16 years for t = 2.</li><li>The earlier futures trend test was rejected on a 2017–2019 holdout, inside the worst decade for trend followers on record. That result is uninformative, not a disproof.</li></ul></div><div class="panel pad"><h3>Two kinds of test</h3><ul><li><b>Can prove:</b> intraday strategies with hundreds of trades a year. Deflated Sharpe, overfitting probability and multiple-testing bars are meaningful.</li><li><b>Can only fail to disprove:</b> slow premia. Evidence must come from the long published record, replication across markets, a recent no-disaster window and forward paper trading. They are judged by whether they improve a portfolio, not by beating the S&amp;P 500 alone.</li></ul></div></div></section>
+<section class="section"><h2>What the evidence says</h2><div class="panel table-wrap"><table><caption>Edges by mechanism, with current status</caption><thead><tr><th scope="col">Edge</th><th scope="col">Why it exists</th><th scope="col">Status</th><th scope="col">Realistic Sharpe after costs</th></tr></thead><tbody>
+<tr><th scope="row">Trend following, diversified futures</th><td>Slow reaction to news, hedger flow</td><td>Positive every decade since 1880 (Hurst, Ooi &amp; Pedersen); weak 2009–18; −20% from May 2024 to May 2025</td><td>0.3–0.6</td></tr>
+<tr><th scope="row">Carry (currencies, commodities, bonds)</th><td>Risk premium with crash risk</td><td>Back since rate gaps reopened; crashes such as August 2024</td><td>0.2–0.5 alone</td></tr>
+<tr><th scope="row">Intraday index momentum</th><td>Dealer and leveraged-ETF hedging into the close</td><td>Found in 60+ futures markets (Baltussen et al. 2021); very sensitive to costs</td><td>0–1.0, uncertain</td></tr>
+<tr><th scope="row">Turn of month</th><td>Payroll and pension inflows</td><td>Weak but persistent</td><td>0.4–0.7, part-time exposure</td></tr>
+<tr><th scope="row">COT hedging pressure</th><td>Hedgers pay speculators</td><td>Mixed; overlaps with momentum</td><td>Overlay only</td></tr>
+<tr><th scope="row">Pre-FOMC and overnight drift</th><td>Announcement risk premium</td><td class="fail">Gone after 2015 and 2021</td><td class="fail">Not tested</td></tr>
+<tr><th scope="row">S&amp;P addition pop, index-roll front-running</th><td>Index flows</td><td class="fail">Arbitraged away</td><td class="fail">Not tested</td></tr>
+<tr><th scope="row">Gold vs real interest rates</th><td>Opportunity cost</td><td class="fail">Correlation fell from 0.84 to about 0.05 after 2022</td><td class="fail">Not tested</td></tr>
+<tr><th scope="row">LLM stock picking</th><td>News reading</td><td class="fail">Backtests inflated by memorized history</td><td class="fail">Closed</td></tr>
+</tbody></table></div></section>
+<section class="section"><h2>Fitting a small account</h2><div class="grid-2"><div class="panel pad"><h3>Contract size is the binding constraint</h3><ul><li>One micro S&amp;P contract moves about $340 on a typical day, far more risk than a few-thousand-dollar account can carry.</li><li>Smaller contracts do fit: micro currency futures (euro, Australian dollar, pound, yen), 1-ounce gold, the micro 10-year yield and, at the edge, micro crude.</li><li>Spot currency trading at this size pays odd-lot prices and a financing spread that eats the carry, so currency exposure uses micro futures instead.</li></ul></div><div class="panel pad"><h3>Honest expectations</h3><ul><li>At 15% volatility and a Sharpe of 0.4, the expected gain is about 6% a year, with 20% drawdowns along the way.</li><li>At small size the aim is a verified process and a live record, not income.</li><li>The prop-firm route only makes sense with a per-trade edge proven over hundreds of trades.</li></ul></div></div></section>
+<section class="section"><h2>The next tests, fixed in advance</h2><div class="panel table-wrap"><table><caption>Every spec is registered in the trial log before it runs</caption><thead><tr><th scope="col">Test</th><th scope="col">Spec</th><th scope="col">Data and windows</th><th scope="col">Pass condition</th></tr></thead><tbody>
+<tr><th scope="row">A1. Opening-range execution fix</th><td>Bracket orders sent by the bot at the signal; latency logged; uptime heartbeat</td><td>Forward paper</td><td>30 forward trades with mean above 0R and slippage of 1 tick or less</td></tr>
+<tr><th scope="row">A2. Intraday index momentum</th><td>Noise-area breakout (Zarattini, Aziz &amp; Barbon) and first-half-hour → last-half-hour (Gao et al.), no tuning</td><td>ES 2010–2019; replication on NQ, YM, RTY; then forward paper</td><td>Placebo and multiple-testing bars; same sign with t &gt; 1.5 in each replication market; survives 2 ticks of slippage</td></tr>
+<tr><th scope="row">B1. Small-contract trend and carry</th><td>Three-speed trend blend plus curve carry, equal risk, weekly, whole contracts</td><td>Contract-level futures 1990–2022; 2023–2026 as a no-disaster check</td><td>Improves the standing crash rule's Sharpe and drawdown when combined; survives whole-contract rounding</td></tr>
+<tr><th scope="row">C2. Turn-of-month overlay</th><td>Days −1 to +3 only</td><td>Daily index returns</td><td>One window, standard gates</td></tr>
+</tbody></table></div><p class="note">Closed families: stock-ranking anomalies, single-stock options, LLM picking, seasonal-spread mining, announcement drifts, gold real-rate models, index-addition trades, spot-currency carry at retail size and naked short-volatility products.</p></section>
+<section class="section"><details><summary><b>Sources</b></summary><div class="panel pad"><ul><li>Moskowitz, Ooi &amp; Pedersen (2012), Time series momentum, JFE; Hurst, Ooi &amp; Pedersen (2017), A century of evidence on trend-following investing.</li><li>Koijen, Moskowitz, Pedersen &amp; Vrugt (2018), Carry, JFE. Boons &amp; Prado (2019), Basis-momentum, JF. Basu &amp; Miffre (2013), JBF.</li><li>Gao, Han, Li &amp; Zhou (2018), Market intraday momentum, JFE. Baltussen, Da, Lammers &amp; Martens (2021), Hedging demand and market intraday momentum, JFE. Zarattini, Aziz &amp; Barbon (2024), intraday momentum on SPY.</li><li>Chen &amp; Velikov (2023), Zeroing in on the expected returns of anomalies, JFQA. McLean &amp; Pontiff (2016), JF. Jensen, Kelly &amp; Pedersen (2023), JF.</li><li>Kurov, Wolfe &amp; Gilbert (2021), The disappearing pre-FOMC announcement drift. Greenwood &amp; Sammon (2025), JF.</li><li>Bailey &amp; López de Prado, The deflated Sharpe ratio; The probability of backtest overfitting. Harvey, Liu &amp; Zhu (2016), RFS.</li></ul></div></details></section>
+</main>
+<footer class="wrap footer">
+  <p>Built by <a href="https://github.com/VedaantK">Vedaant</a>. <a href="index.html">Compass</a> · <a href="beacon.html">Beacon</a> · <a href="lookout.html">Lookout</a> · <a href="newsdesk.html">Newsdesk</a> · <a href="tide.html">Tide</a> · <a href="theta.html">Theta</a> · <a href="trials.html">Trials</a> · <a href="notes.html">Research notes</a> · <a href="updates.html">Updates</a></p>
+  <p class="fine">Backtested and hypothetical results. Not investment advice. Past performance, simulated or real, does not guarantee future returns. Data: CRSP and Compustat via WRDS (only portfolio-level aggregates are published) and Kenneth French's data library.</p>
+</footer>
+</body>
+</html>
