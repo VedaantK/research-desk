@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>News Desk · Atlas</title>
+<meta name="description" content="Newsdesk: an AI reads every SEC filing and press release from US small caps and says what matters. Verdicts are published, then scored against prices.">
+<meta property="og:title" content="News Desk · Atlas">
+<meta property="og:description" content="Small-cap news read by an AI that never sees the price, then scored against what prices did.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1720'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' stroke='%2334d399' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=e9d3e89eff">
+<link rel="stylesheet" href="research.css?v=1adaa0968d">
+<script src="theme.js?v=d756ea93c9"></script>
+<style>
+#nd-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:860px){#nd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nd-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.nd-filters button{font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink-2);cursor:pointer}
+.nd-filters button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink-3)}
+.nd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-top:12px}
+.nd-card{border:1px solid var(--line);border-left:5px solid var(--vc);border-radius:var(--radius);padding:16px 18px;background:var(--panel);display:flex;flex-direction:column;gap:9px;min-width:0}
+.nd-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.nd-top b{font-size:18px}
+.nd-top .co{color:var(--ink-2);font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd-pill{font:600 12px Inter,sans-serif;padding:2px 9px;border-radius:999px;color:var(--vc);background:color-mix(in srgb,var(--vc) 13%,transparent);white-space:nowrap}
+.v-good{--vc:var(--accent)}.v-bad{--vc:var(--bad)}.v-dilutive{--vc:#c27a1a}.v-mixed{--vc:#7c6cc4}.v-neutral{--vc:var(--ink-3)}
+.nd-head{font-size:16px;font-weight:600;margin:0}
+.nd-meta{font-size:13px;color:var(--ink-2);margin:0;display:flex;flex-wrap:wrap;gap:4px 12px}.nd-meta b{color:var(--ink)}
+.research-page .nd-card p.sum{margin:0;font-size:14px;line-height:1.5}
+.research-page .nd-card details{font-size:13px;color:var(--ink-2);padding:0;background:none;border:0;border-radius:0}.nd-card summary{cursor:pointer;color:var(--ink)}
+.research-page .nd-card ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}.research-page .nd-card li{margin:3px 0;line-height:1.45}
+.nd-flags{color:var(--bad);font-size:13px;margin:0}
+.nd-up{color:var(--accent)}.nd-down{color:var(--bad)}
+.nd-links a{font-family:"JetBrains Mono",monospace;font-size:12px}
+.nd-scroll{max-height:420px;overflow:auto}
+#nd-tracker td{white-space:nowrap}#nd-tracker td.nd-news{white-space:normal;min-width:260px}
+@media(max-width:480px){.nd-cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22l6-7 5 4 9-11"/></svg>Atlas</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Compass</a>
+      <a href="beacon.html">Beacon</a>
+      <a href="lookout.html">Lookout</a>
+      <a href="newsdesk.html" aria-current="page">Newsdesk</a>
+      <a href="tide.html">Tide</a>
+      <a href="theta.html">Theta</a>
+      <a href="trials.html">Trials</a>
+      <a href="notes.html">Research notes</a>
+      <a href="updates.html">Updates</a>
+    </nav>
+    <button id="theme" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+<main class="wrap research-page ">
+  <p class="eyebrow">SMALL-CAP NEWS</p>
+  <h1>Newsdesk reads every filing and press release from 650 small caps and says what matters.</h1>
+  <p class="lede">The universe is US stocks worth $50&ndash;500 million that trade $0.5&ndash;5 million a day. Every 5 minutes from 7 AM to 6 PM ET, new SEC filings and wire releases for those names are sorted by fixed rules. The ones that matter are read in full by an AI analyst, which gives a verdict (good, bad, dilutive, mixed or neutral) and a size from 1 to 5 relative to the company. <strong>The analyst never sees the stock price.</strong> Each verdict is later compared with what the price did.</p>
+  <p><span class="status" id="nd-status">Loading&hellip;</span></p>
+
+  <section class="decision">
+    <strong>This page checks the analyst. It is not a strategy.</strong>
+    <p>No trades are placed. The scorecard below measures whether the labels line up with prices afterwards, net of the small-cap index (IWM). It needs dozens of settled stories per row before it says anything.</p>
+  </section>
+
+  <section>
+    <h2>Last 24 hours</h2>
+    <p class="note">The stories from the last 24 hours, strongest first. The page refreshes after every poll, every 5 minutes from 7 AM to 6 PM ET on weekdays (allow a minute or two for the site to publish). Each card shows the price when Newsdesk found the story next to the latest price, and the move since the news came out (delayed about 15 minutes). The analyst saw none of these.</p>
+    <div class="stats" id="nd-kpis">
+      <div class="stat"><b>&mdash;</b><span>Analyzed</span></div>
+      <div class="stat"><b>&mdash;</b><span>Good</span></div>
+      <div class="stat"><b>&mdash;</b><span>Bad or dilutive</span></div>
+      <div class="stat"><b>&mdash;</b><span>Other stories</span></div>
+    </div>
+    <div class="nd-filters" id="nd-filters"></div>
+    <div class="nd-cards" id="nd-cards"></div>
+  </section>
+
+  <section>
+    <h2>Price when found vs now</h2>
+    <p class="note">Every story the analyst read in the last 30 days: the price when Newsdesk found it next to the latest price. News found outside market hours shows the last close before it. <span id="nd-tracker-note"></span></p>
+    <div class="table-wrap nd-scroll">
+      <table class="holdings" id="nd-tracker">
+        <thead><tr><th>Ticker</th><th>Found</th><th class="num">Price then</th><th class="num">Now</th><th class="num">Change</th><th>Label</th><th>News</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Scorecard</h2>
+    <p class="note">Return from the first close after a story was seen, minus IWM over the same sessions, by verdict and size. All time.</p>
+    <div class="table-wrap">
+      <table class="holdings" id="nd-score">
+        <thead><tr><th>Verdict</th><th>Size</th><th class="num">Horizon</th><th class="num">n</th><th class="num">Mean vs IWM</th><th class="num">Median</th><th class="num">Beat IWM</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Good news that did not go up</h2>
+    <p class="note">&ldquo;Good&rdquo; verdicts only, five sessions out, split by each warning sign. If a warning sign matters, the &ldquo;with&rdquo; column should be clearly worse.</p>
+    <div class="table-wrap">
+      <table class="holdings" id="nd-hw">
+        <thead><tr><th>Warning sign</th><th class="num">n with</th><th class="num">Mean with</th><th class="num">Share that fell</th><th class="num">n without</th><th class="num">Mean without</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Other stories</h2>
+    <p class="note">Items that passed the filters but were not analyzed: lower priority, or over the 60-a-day budget.</p>
+    <div class="table-wrap nd-scroll">
+      <table class="holdings" id="nd-other">
+        <thead><tr><th>Ticker</th><th>Category</th><th class="num">Priority</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <details>
+      <summary>Limits</summary>
+      <p>GlobeNewswire, Accesswire and Newsfile releases reach the desk only through an 8-K or a headline feed. Market cap is from today&rsquo;s screener, not the close before the news. Prices are delayed. A change to the analyst&rsquo;s instructions starts a new version, and the scorecard should be read per version.</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap footer">
+  <p>Built by <a href="https://github.com/VedaantK">Vedaant</a>. <a href="index.html">Compass</a> · <a href="beacon.html">Beacon</a> · <a href="lookout.html">Lookout</a> · <a href="newsdesk.html">Newsdesk</a> · <a href="tide.html">Tide</a> · <a href="theta.html">Theta</a> · <a href="trials.html">Trials</a> · <a href="notes.html">Research notes</a> · <a href="updates.html">Updates</a></p>
+  <p class="fine">Newsdesk publishes model readings of public filings and releases, not investment advice. No trades are placed.</p>
+</footer>
+<script src="newsdesk.js?v=5b3815b584"></script>
+</body>
+</html>
